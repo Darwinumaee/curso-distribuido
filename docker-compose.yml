@@ -1,0 +1,33 @@
+version: '3.8' 
+ 
+services: 
+  # Nuestro primer servicio 
+  app1: 
+    image: python:3.9-slim 
+    container_name: mi_app1 
+    working_dir: /app 
+    volumes: 
+      - ./:/app  # Montamos el código actual dentro del contenedor 
+    command: python app.py 
+    ports: 
+      - "8001:8000" # Mapeamos puerto local 8001 al interno 8000 
+    networks: 
+      - mi_red_distribuida 
+ 
+  # Nuestro segundo servicio 
+  app2: 
+    image: python:3.9-slim 
+    container_name: mi_app2 
+    working_dir: /app 
+    volumes: 
+      - ./:/app 
+    command: python app.py 
+    ports: 
+      - "8002:8000" # Mapeamos puerto local 8002 al interno 8000 
+    networks: 
+      - mi_red_distribuida 
+ 
+# Definición de la red 
+networks: 
+  mi_red_distribuida: 
+    driver: bridge 
